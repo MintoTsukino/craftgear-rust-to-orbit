@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171411" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>CRAFTGEAR: RUST TO ORBIT</title>
+  </head>
+  <body>
+    <main id="app">
+      <div class="loading" data-loading>赤い荒野を生成中...</div>
+      <section class="menu-panel start-panel" data-start-panel hidden>
+        <p class="start-kicker">CRAFTGEAR / RUST TO ORBIT</p>
+        <h1>荒野へ降りる</h1>
+        <p data-start-description>高さ約2ブロックの視点で、赤い荒野を歩き回れる。</p>
+        <p class="runtime-profile" data-runtime-profile></p>
+        <div class="menu-actions">
+          <button type="button" data-start disabled>歩きはじめる</button>
+          <button type="button" class="secondary" data-open-settings>グラフィック設定</button>
+        </div>
+      </section>
+      <section class="menu-panel pause-panel" data-pause-panel hidden>
+        <p class="start-kicker">CRAFTGEAR / PAUSED</p>
+        <h2>一時停止</h2>
+        <p>荒野はここで止まっている。</p>
+        <div class="menu-actions">
+          <button type="button" data-resume>荒野へ戻る</button>
+          <button type="button" class="secondary" data-open-settings>グラフィック設定</button>
+        </div>
+      </section>
+      <section class="menu-panel settings-panel" data-settings-panel hidden>
+        <p class="start-kicker">CRAFTGEAR / GRAPHICS</p>
+        <h2>グラフィック設定</h2>
+        <div class="settings-list">
+          <label class="setting-row">
+            <span>
+              <strong>FPS表示</strong>
+              <small>右上にFPSとフレーム時間を表示</small>
+            </span>
+            <input type="checkbox" data-setting-fps />
+          </label>
+          <label class="setting-row">
+            <span>
+              <strong>FPS上限</strong>
+              <small>描画を一定にして負荷と揺れを抑える</small>
+            </span>
+            <select aria-label="FPS上限" data-setting-frame-limit>
+              <option value="0">ディスプレイ同期</option>
+              <option value="120" selected>120 FPS</option>
+              <option value="90">90 FPS</option>
+              <option value="72">72 FPS</option>
+              <option value="60">60 FPS</option>
+            </select>
+          </label>
+          <label class="setting-row" data-relief-setting>
+            <span>
+              <strong>表面立体化（パララックス）</strong>
+              <small>石と石炭の実形状メッシュを描画</small>
+            </span>
+            <input type="checkbox" data-setting-relief />
+          </label>
+          <label class="setting-range" data-relief-setting>
+            <span>
+              <strong>立体化距離</strong>
+              <output data-setting-relief-distance-value>8ブロック</output>
+            </span>
+            <input
+              type="range"
+              min="4"
+              max="16"
+              step="1"
+              value="8"
+              aria-label="立体化距離"
+              data-setting-relief-distance
+            />
+          </label>
+        </div>
+        <div class="menu-actions">
+          <button type="button" data-settings-back>戻る</button>
+        </div>
+      </section>
+      <div class="hud" aria-label="操作説明">
+        <p class="eyebrow">CRAFTGEAR / FIELD TEST 01</p>
+        <p class="controls" data-controls>WASD：移動　Space：ジャンプ　Shift：走る　左：採掘　右：設置　1〜4／ホイール：選択　F2：撮影　F3：FPS　Esc：停止</p>
+      </div>
+      <div class="fps-meter" data-fps-meter data-level="good" aria-label="描画性能">
+        <span class="fps-meter-value" data-fps-value>-- FPS</span>
+        <span class="fps-meter-time" data-frame-time>-- ms</span>
+      </div>
+      <div class="crosshair" aria-hidden="true"></div>
+      <div class="hotbar" data-hotbar aria-label="ブロックインベントリ"></div>
+      <div class="mobile-controls" aria-label="スマホ操作">
+        <button type="button" class="touch-menu" data-touch-menu>MENU</button>
+        <div class="touch-pad" aria-label="移動パッド">
+          <button type="button" class="touch-forward" data-touch-move="forward" aria-label="前進">▲</button>
+          <button type="button" class="touch-left" data-touch-move="left" aria-label="左へ移動">◀</button>
+          <button type="button" class="touch-backward" data-touch-move="backward" aria-label="後退">▼</button>
+          <button type="button" class="touch-right" data-touch-move="right" aria-label="右へ移動">▶</button>
+        </div>
+        <button type="button" class="touch-jump" data-touch-jump>JUMP</button>
+      </div>
+      <div class="screenshot-toast" data-screenshot-toast aria-live="polite"></div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
